@@ -11,4 +11,6 @@ echo Build timestamp: %VERSION_TIMESTAMP%
 echo.
 cd /d "%PROJECT_DIR%"
 call mvn clean package -Drevision=%VERSION_RELEASE% -Dapp.release.version=%VERSION_RELEASE% -Dapp.build.timestamp=%VERSION_TIMESTAMP% -Dapp.full.release=%FULL_RELEASE% %*
+if errorlevel 1 exit /b 1
+call "%PROJECT_DIR%generate-sbom.cmd" -Drevision=%VERSION_RELEASE% -Dapp.release.version=%VERSION_RELEASE% -Dapp.build.timestamp=%VERSION_TIMESTAMP% -Dapp.full.release=%FULL_RELEASE%
 exit /b %errorlevel%

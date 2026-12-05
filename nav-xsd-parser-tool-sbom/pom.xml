@@ -1,0 +1,37 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hu.gov.nav.xsdparsertool</groupId>
+        <artifactId>nav-xsd-parser-tool</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <artifactId>nav-xsd-parser-tool-sbom</artifactId>
+    <name>NAV M2M XML Editor - SBOM riport</name>
+    <dependencies>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.1</version>
+                <configuration>
+                    <mainClass>hu.gov.nav.xsdparsertool.sbom.SbomReportMain</mainClass>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>quality</id>
+                        <goals><goal>java</goal></goals>
+                        <configuration>
+                            <mainClass>hu.gov.nav.xsdparsertool.sbom.SbomQualityMain</mainClass>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

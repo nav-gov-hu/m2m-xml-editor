@@ -1444,3 +1444,89 @@ body[data-initial-tab="xmlFilesTab"] .xml-attachment-header-icon {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Űrlapállományok: a kötelező státusz és művelet oszlopok mindig elérhetők.
+   Az opcionális szűrők helyett nem használunk vízszintes eszköztár-görgetést. */
+body.nav-application-theme[data-initial-tab="xmlFilesTab"] .xml-files-toolbar {
+  overflow-x: visible !important;
+  min-width: 0;
+}
+body.nav-application-theme[data-initial-tab="xmlFilesTab"] .xml-files-filterbar {
+  min-width: 0 !important;
+  width: 100%;
+}
+body.nav-application-theme[data-initial-tab="xmlFilesTab"] .xml-files-registry-panel {
+  min-width: 0;
+}
+
+@media (max-width: 1450px) {
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table col[data-column-key="fileSize"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table col[data-column-key="note"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table th[data-column-key="fileSize"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table th[data-column-key="note"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table tbody tr[data-xml-file-row] > td:nth-child(9),
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table tbody tr[data-xml-file-row] > td:nth-child(10) {
+    display: none !important;
+  }
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] .xml-files-filterbar {
+    grid-template-columns: minmax(135px, 1fr) minmax(170px, 1.2fr) minmax(115px, .7fr) minmax(125px, .7fr) auto !important;
+  }
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] #xmlFileStatusFilter {
+    display: none !important;
+  }
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] .partner-predictive {
+    min-width: 0 !important;
+  }
+}
+@media (max-width: 1150px) {
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] .xml-files-filterbar {
+    grid-template-columns: minmax(120px, 1fr) minmax(145px, 1.1fr) auto !important;
+  }
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] #xmlFileFormTypeFilter,
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] #xmlFileFormVersionFilter {
+    display: none !important;
+  }
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table col[data-column-key="updatedAt"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table th[data-column-key="updatedAt"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table tbody tr[data-xml-file-row] > td:nth-child(6) {
+    display: none !important;
+  }
+}
+@media (max-width: 850px) {
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] .xml-files-toolbar {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    gap: 6px !important;
+  }
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] .xml-files-filterbar {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 5px !important;
+  }
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] .partner-predictive {
+    display: none !important;
+  }
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table col[data-column-key="createdAt"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table th[data-column-key="createdAt"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table tbody tr[data-xml-file-row] > td:nth-child(5),
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table col[data-column-key="formVersion"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table th[data-column-key="formVersion"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table tbody tr[data-xml-file-row] > td:nth-child(8) {
+    display: none !important;
+  }
+}
+@media (max-width: 600px) {
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] .xml-files-toolbar {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.nav-application-theme[data-initial-tab="xmlFilesTab"] .xml-files-filterbar {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table col[data-column-key="partner"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table th[data-column-key="partner"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table tbody tr[data-xml-file-row] > td:nth-child(4) {
+    display: none !important;
+  }
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table > thead > tr > th[data-column-key="status"],
+  body[data-initial-tab="xmlFilesTab"] .xml-files-full-width-table tbody tr[data-xml-file-row] > td:nth-child(11) {
+    min-width: 70px !important;
+  }
+}

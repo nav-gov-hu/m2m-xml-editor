@@ -32,3 +32,5 @@ echo "Full release: $FULL_RELEASE"
 echo "Build timestamp: $VERSION_TIMESTAMP"
 cd "$PROJECT_DIR"
 mvn clean package "-Drevision=$VERSION_RELEASE" "-Dapp.release.version=$VERSION_RELEASE" "-Dapp.build.timestamp=$VERSION_TIMESTAMP" "-Dapp.full.release=$FULL_RELEASE" "$@"
+
+"$PROJECT_DIR/generate-sbom.sh" "-Drevision=$VERSION_RELEASE" "-Dapp.release.version=$VERSION_RELEASE" "-Dapp.build.timestamp=$VERSION_TIMESTAMP" "-Dapp.full.release=$FULL_RELEASE"

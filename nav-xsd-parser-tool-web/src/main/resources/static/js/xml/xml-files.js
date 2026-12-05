@@ -210,10 +210,15 @@ function fitXmlFileColumnsToContainer(){
     const available = Math.max(0, wrap?.clientWidth || xmlFilesTable.clientWidth || 0);
     if(available <= 0) return;
 
-    const fixedWidth = XML_FILE_COLUMN_KEYS
+    // A reszponzív nézetben rejtett oszlopok nem foglalhatnak helyet.
+    const visibleKeys = XML_FILE_COLUMN_KEYS.filter(key => {
+      const col = xmlFilesTable.querySelector(`col[data-column-key="${key}"]`);
+      return col && getComputedStyle(col).display !== 'none';
+    });
+    const fixedWidth = visibleKeys
       .filter(key => XML_FILE_FIXED_COLUMN_KEYS.has(key))
       .reduce((sum, key) => sum + (xmlFileColumnWidths[key] ?? xmlFileColumnLimits(key).fallback), 0);
-    const flexibleKeys = XML_FILE_COLUMN_KEYS.filter(key => !XML_FILE_FIXED_COLUMN_KEYS.has(key));
+    const flexibleKeys = visibleKeys.filter(key => !XML_FILE_FIXED_COLUMN_KEYS.has(key));
     const minimumFlexibleWidth = flexibleKeys.reduce((sum, key) => sum + xmlFileColumnLimits(key).min, 0);
     const flexibleTarget = Math.max(minimumFlexibleWidth, available - fixedWidth);
     const currentFlexibleWidth = flexibleKeys.reduce((sum, key) => sum + (xmlFileColumnWidths[key] ?? xmlFileColumnLimits(key).fallback), 0) || 1;

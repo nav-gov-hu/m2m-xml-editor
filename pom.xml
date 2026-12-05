@@ -27,6 +27,7 @@
         <module>nav-xsd-parser-tool-multiform</module>
 		<module>nav-xsd-parser-tool-coverage</module>
 		
+            <module>nav-xsd-parser-tool-sbom</module>
     </modules>
 
     <properties>
@@ -186,6 +187,43 @@
          Javadoc külön: mvn -Pjavadoc-only
          vagy explicit: mvn -Pjavadoc-only javadoc:aggregate -->
     <profiles>
+        <!-- Külön indítható sérülékenységvizsgálat; normál buildben nem fut. -->
+        <profile>
+            <id>security-audit</id>
+            <build><plugins><plugin>
+                <groupId>org.owasp</groupId>
+                <artifactId>dependency-check-maven</artifactId>
+                <version>13.0.0</version>
+                <configuration>
+                    <formats><format>HTML</format><format>JSON</format></formats>
+                    <outputDirectory>${maven.multiModuleProjectDirectory}/target/sbom/security</outputDirectory>
+                    <failOnError>true</failOnError>
+                    <failBuildOnCVSS>11</failBuildOnCVSS>
+                    <autoUpdate>true</autoUpdate>
+                    <nvdDatafeedUrl>
+                        http://localhost:7777/nvd/nvdcve-2.0-{0}.json.gz
+                    </nvdDatafeedUrl>
+                    <!-- OWASP ismert téves pozitív találatok -->
+                    <hostedSuppressionsEnabled>true</hostedSuppressionsEnabled>
+                    <hostedSuppressionsUrl>
+                        http://localhost:7777/nvd/suppressions/publishedSuppressions.xml
+                    </hostedSuppressionsUrl>
+
+                    <!-- RetireJS JavaScript sérülékenységi adatbázis -->
+                    <retireJsAnalyzerEnabled>true</retireJsAnalyzerEnabled>
+                    <retireJsUrl>
+                        http://localhost:7777/nvd/retirejs/jsrepository.json
+                    </retireJsUrl>
+
+                    <!-- CISA aktívan kihasznált sérülékenységek -->
+                    <knownExploitedEnabled>true</knownExploitedEnabled>
+                    <knownExploitedUrl>
+                        http://localhost:7777/nvd/cisa/known_exploited_vulnerabilities.json
+                    </knownExploitedUrl>
+
+                </configuration>
+            </plugin></plugins></build>
+        </profile>
         <profile>
             <id>javadoc-only</id>
             <build>

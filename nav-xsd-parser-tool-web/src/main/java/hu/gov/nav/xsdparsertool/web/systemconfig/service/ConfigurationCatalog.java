@@ -109,6 +109,9 @@ public final class ConfigurationCatalog {
 
         b("nav.xsdparsertool.security.mode","Biztonsági üzemmód","Önálló vagy többfelhasználós működés.","HITELESITES","SELECT","MULTI_USER",false,false,true,"STANDALONE","MULTI_USER"),
         b("nav.xsdparsertool.security.standalone.username","Standalone felhasználó","A standalone módban használt technikai felhasználónév.","HITELESITES","TEXT","local-user",false,true,false),
+        b("nav.security.ad.enabled","Active Directory engedélyezése","Engedélyezi az Active Directory bejelentkezési fület. Az új érték újraindítás után érvényes.","HITELESITES","BOOLEAN","false",false,false,false),
+        b("nav.security.ad.url","Active Directory LDAPS URL","Az AD tartományvezérlő LDAPS címe (például ldaps://dc01.example.local:636).","HITELESITES","TEXT","",false,false,false),
+        b("nav.security.ad.domain","Active Directory tartomány","Az AD DNS tartománya (például example.local). A felhasználónévhez csatolva történik a bind.","HITELESITES","TEXT","",false,false,false),
         b("nav.xsdparsertool.api-key.enabled","API-kulcs engedélyezése","Külső API-kulcsos hozzáférés engedélyezése.","HITELESITES","BOOLEAN","false",false,true,false),
         b("nav.xsdparsertool.api-key.header-name","API-kulcs fejléc","Az API-kulcsot tartalmazó HTTP fejléc neve.","HITELESITES","TEXT","X-API-Key",false,true,false),
         d("nav.xsdparsertool.api-key.value","API-kulcs","A külső kliens titkos API-kulcsa.","HITELESITES","PASSWORD","",true,true,false),

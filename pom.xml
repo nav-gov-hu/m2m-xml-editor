@@ -200,27 +200,6 @@
                     <failOnError>true</failOnError>
                     <failBuildOnCVSS>11</failBuildOnCVSS>
                     <autoUpdate>true</autoUpdate>
-                    <nvdDatafeedUrl>
-                        http://localhost:7777/nvd/nvdcve-2.0-{0}.json.gz
-                    </nvdDatafeedUrl>
-                    <!-- OWASP ismert téves pozitív találatok -->
-                    <hostedSuppressionsEnabled>true</hostedSuppressionsEnabled>
-                    <hostedSuppressionsUrl>
-                        http://localhost:7777/nvd/suppressions/publishedSuppressions.xml
-                    </hostedSuppressionsUrl>
-
-                    <!-- RetireJS JavaScript sérülékenységi adatbázis -->
-                    <retireJsAnalyzerEnabled>true</retireJsAnalyzerEnabled>
-                    <retireJsUrl>
-                        http://localhost:7777/nvd/retirejs/jsrepository.json
-                    </retireJsUrl>
-
-                    <!-- CISA aktívan kihasznált sérülékenységek -->
-                    <knownExploitedEnabled>true</knownExploitedEnabled>
-                    <knownExploitedUrl>
-                        http://localhost:7777/nvd/cisa/known_exploited_vulnerabilities.json
-                    </knownExploitedUrl>
-
                 </configuration>
             </plugin></plugins></build>
         </profile>

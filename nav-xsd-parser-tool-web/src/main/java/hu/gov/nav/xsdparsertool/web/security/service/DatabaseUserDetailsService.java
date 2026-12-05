@@ -49,6 +49,10 @@ public class DatabaseUserDetailsService implements UserDetailsService {
                 .orElseThrow(() -> new UsernameNotFoundException("Ismeretlen felhasznalo: " + username));
 
 
+        if (!"LOCAL".equals(appUser.getAuthenticationProvider())) {
+            throw new UsernameNotFoundException("A felhasználó nem helyi hitelesítésű.");
+        }
+
         List<SimpleGrantedAuthority> authorities = appUser.getRoles().stream()
                 .map(role -> role.getRoleCode().startsWith("ROLE_")
                         ? role.getRoleCode()

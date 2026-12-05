@@ -133,7 +133,7 @@ public class UserManagementController {
                 roles.add(value);
             }
         }
-        return new UserSaveRequest(username, displayName, email, request.enabled(), request.passwordChangeRequired(), request.password(), Set.copyOf(roles));
+        return new UserSaveRequest(username, displayName, email, request.enabled(), request.passwordChangeRequired(), request.password(), Set.copyOf(roles), request.authenticationProvider());
     }
 
     /**

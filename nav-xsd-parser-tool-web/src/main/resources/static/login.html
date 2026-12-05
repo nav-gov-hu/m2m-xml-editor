@@ -55,7 +55,13 @@
     <div id="loginExpired" class="login-alert error">A munkamenet lejárt. Jelentkezz be újra.</div>
     <div id="masterKeyError" class="login-alert error">A titkosítási mesterkulcs nem oldható fel. Ellenőrizd a jelszót és a master.key fájl sértetlenségét.</div>
 
+    <nav id="loginAuthTabs" class="login-auth-tabs" aria-label="Hitelesítési mód" hidden>
+      <button type="button" class="login-auth-tab selected" data-provider="LOCAL" aria-pressed="true">Helyi fiók</button>
+      <button type="button" class="login-auth-tab" data-provider="ACTIVE_DIRECTORY" aria-pressed="false">Active Directory</button>
+    </nav>
+    <p id="loginAuthStatus" class="login-auth-status" role="status" hidden></p>
     <form method="post" action="/login" autocomplete="on">
+      <input type="hidden" name="authenticationProvider" id="loginAuthenticationProvider" value="LOCAL">
       <div class="login-field">
         <label for="username">Felhasználónév</label>
         <input id="username" name="username" type="text" autocomplete="username" required autofocus>
@@ -76,5 +82,6 @@
   if (!params.has('sessionExpired')) document.getElementById('loginExpired').style.display = 'none';
   if (!params.has('masterKeyError')) document.getElementById('masterKeyError').style.display = 'none';
 </script>
+<script src="/js/pages/login-authentication.js?v=@build.asset.version@"></script>
 </body>
 </html>

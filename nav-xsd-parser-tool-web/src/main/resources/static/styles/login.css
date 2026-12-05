@@ -99,3 +99,14 @@ body.nav-application-theme {
   background: #ecfdf3;
   border: 1px solid #bbf7d0;
 }
+
+/* A bejelentkezési mód választható fülei a meglévő témaszínekkel. */
+.login-auth-tabs { display:flex; gap:0.4rem; margin:1rem 0; }
+.login-auth-tabs[hidden] { display:none; }
+.login-auth-tab { flex:1; padding:0.65rem; border:1px solid var(--border-color, #999); border-radius:0.5rem; background:transparent; color:inherit; cursor:pointer; }
+.login-auth-tab.selected { border-color:currentColor; font-weight:700; text-decoration:underline; text-underline-offset:0.25em; }
+
+/* Csak a valodi konfiguraciolekérési hiba jelenjen meg; ne maradjon néma a felület. */
+.login-auth-status { padding: 0.7rem 0.85rem; margin: 0.75rem 0; border-radius: 0.5rem;
+  color: #713f12; background: #fef3c7; border: 1px solid #f59e0b; font-size: 0.85rem; }
+.login-auth-status[hidden] { display: none; }

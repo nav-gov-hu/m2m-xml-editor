@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FlywayH2MigrationIntegrationTest {
 
-    private static final int EXPECTED_LATEST_VERSION = 31;
+    private static final int EXPECTED_LATEST_VERSION = 32;
 
     @Test
     void allH2MigrationsMustRunAndCreateCurrentSchema() throws Exception {
@@ -55,6 +55,7 @@ class FlywayH2MigrationIntegrationTest {
             assertColumnExists(connection, "GITHUB_TEMPLATE_RELEASE", "DISABLED_FLAG");
             assertColumnExists(connection, "GITHUB_TEMPLATE_RELEASE", "LOCAL_IMPORTED_FLAG");
             assertColumnMissing(connection, "APP_USER", "AUTHENTICATION_SOURCE");
+            assertColumnExists(connection, "APP_USER", "AUTHENTICATION_PROVIDER");
         }
     }
 
@@ -102,6 +103,7 @@ class FlywayH2MigrationIntegrationTest {
 
         try (Connection connection = database.connection(); Statement statement = connection.createStatement()) {
             statement.executeUpdate("insert into app_user(username, password_hash, enabled, created_at) values ('p15-user', 'x', true, current_timestamp)");
+            assertEquals(1, count(connection, "select count(*) from app_user where username = 'p15-user' and authentication_provider = 'LOCAL'"));
             statement.executeUpdate("insert into partner(name, tax_number, active, created_at) values ('P15 partner', '12345678', true, current_timestamp)");
 
             long userId = scalarLong(connection, "select id from app_user where username = 'p15-user'");

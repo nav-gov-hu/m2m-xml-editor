@@ -49,7 +49,7 @@ class FlywayMigrationResourceParityTest {
             assertFalse(versions.isEmpty(), "Nincs migráció: " + database);
 
             int latest = versions.get(versions.size() - 1);
-            assertEquals(31, latest, "A konfigurációs baseline legfrissebb migrációja V31.");
+            assertEquals(32, latest, "A konfigurációs baseline legfrissebb migrációja V32.");
             assertEquals(latest, versions.size(), "Hiányzó vagy duplikált Flyway verzió: " + database);
             for (int expected = 1; expected <= latest; expected++) {
                 assertTrue(migrations.containsKey(expected), "Hiányzó V" + expected + " migráció: " + database);

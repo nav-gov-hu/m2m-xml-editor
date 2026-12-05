@@ -10,5 +10,5 @@ import java.util.List;
  */
 public record UserDto(Long id, String username, String displayName, String email, boolean enabled,
         boolean passwordChangeRequired, int failedLoginAttempts, LocalDateTime lockedUntil,
-        List<String> roles, LocalDateTime createdAt, String createdBy, LocalDateTime updatedAt, String updatedBy) {
+        List<String> roles, String authenticationProvider, LocalDateTime createdAt, String createdBy, LocalDateTime updatedAt, String updatedBy) {
 }

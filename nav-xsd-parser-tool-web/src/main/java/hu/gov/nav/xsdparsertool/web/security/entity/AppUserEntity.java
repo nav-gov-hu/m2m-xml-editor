@@ -31,6 +31,12 @@ public class AppUserEntity {
     @Column(name = "username", nullable = false, unique = true, length = 255)
     private String username;
 
+    @Column(name = "authentication_provider", nullable = false, length = 32)
+    private String authenticationProvider = "LOCAL";
+
+    public String getAuthenticationProvider() { return authenticationProvider; }
+    public void setAuthenticationProvider(String authenticationProvider) { this.authenticationProvider = authenticationProvider; }
+
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 

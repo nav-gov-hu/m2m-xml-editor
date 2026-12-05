@@ -1014,6 +1014,10 @@ begin
     Nl +
     'nav.xsdparsertool.security.mode=' + SecurityMode + Nl +
     'nav.xsdparsertool.security.standalone.username=local-user' + Nl +
+    '# Active Directory: LDAPS / username@domain (restart required)' + Nl +
+    'nav.security.ad.enabled=false' + Nl +
+    'nav.security.ad.url=' + Nl +
+    'nav.security.ad.domain=' + Nl +
     'nav.xsdparsertool.security.bootstrap-admin.enabled=' + BootstrapEnabled + Nl +
     'nav.xsdparsertool.security.bootstrap-admin.username=' + AdminPage.Values[0] + Nl +
     'nav.xsdparsertool.security.bootstrap-admin.display-name=' + AdminPage.Values[3] + Nl +

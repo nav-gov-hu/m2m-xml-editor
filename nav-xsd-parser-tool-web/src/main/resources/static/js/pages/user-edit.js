@@ -16,6 +16,13 @@ const byId = id => document.getElementById(id);
   const id = new URLSearchParams(location.search).get('id');
   const messageTarget = byId('userEditMessage');
   let roles = [];
+  function updateAuthenticationFields(){
+    const local = byId('authenticationProvider').value === 'LOCAL';
+    ['localPasswordField','localPasswordChangeField','localPasswordPolicyField'].forEach(key => byId(key).hidden = !local);
+    byId('password').required = local && !id;
+    if (!local) { byId('password').value = ''; byId('passwordChangeRequired').checked = false; }
+  }
+  byId('authenticationProvider').onchange = updateAuthenticationFields;
 
     /**
    * A <code>back</code> függvény a oldalspecifikus felhasználói felület- folyamat egy önálló feldolgozási lépését valósítja meg.
@@ -110,7 +117,7 @@ async function load(){
     byId('passwordPolicyText').textContent = `Minimum ${policy.minimumLength} karakter, maximum ${policy.maximumLength} karakter. Az utolsó ${policy.historySize} jelszó nem használható újra. ${policy.maximumFailedAttempts} hibás belépés után ${policy.lockDurationMinutes} perces zárolás történik. Nincs időszakos kötelező jelszócsere.`;
     if(!id){
       renderRoles();
-      byId('password').required = true;
+      updateAuthenticationFields();
       return;
     }
     if(!/^\d+$/.test(id)) throw new Error('Érvénytelen felhasználóazonosító.');
@@ -119,10 +126,13 @@ async function load(){
     byId('userEditTitle').textContent = 'Felhasználó szerkesztése';
     byId('userEditSubtitle').textContent = String(user.username ?? '');
     ['username', 'displayName', 'email'].forEach(field => { byId(field).value = String(user[field] ?? ''); });
+    byId('authenticationProvider').value = user.authenticationProvider || 'LOCAL';
+    byId('authenticationProvider').disabled = true;
     byId('enabled').checked = Boolean(user.enabled);
     byId('passwordChangeRequired').checked = Boolean(user.passwordChangeRequired);
     byId('passwordHint').textContent = '(csak módosításkor töltse ki)';
     byId('password').required = false;
+    updateAuthenticationFields();
   }
 
     /**
@@ -143,6 +153,7 @@ async function save(event){
       enabled:byId('enabled').checked,
       passwordChangeRequired:byId('passwordChangeRequired').checked,
       roles:selectedRoles,
+      authenticationProvider:byId('authenticationProvider').value,
       password:byId('password').value
     };
     try{

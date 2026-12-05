@@ -21,6 +21,7 @@ import hu.gov.nav.xsdparsertool.web.security.SecurityModeProperties;
 public class SecurityController {
 
     private final SecurityModeProperties securityModeProperties;
+    private final boolean adEnabled;
 
     /**
      * Létrehozza a {@code SecurityController} példányt, és eltárolja a működéshez szükséges együttműködő komponenseket.
@@ -28,8 +29,10 @@ public class SecurityController {
      * <p>A konstruktor nem indít önálló üzleti folyamatot; a kapott függőségeket a későbbi kérések és szolgáltatási műveletek használják.</p>
      * @param securityModeProperties a művelethez szükséges konfigurációs adatok
      */
-    public SecurityController(SecurityModeProperties securityModeProperties) {
+    public SecurityController(SecurityModeProperties securityModeProperties,
+            @org.springframework.beans.factory.annotation.Value("${nav.security.ad.enabled:false}") boolean adEnabled) {
         this.securityModeProperties = securityModeProperties;
+        this.adEnabled = adEnabled;
     }
 
     /**
@@ -42,7 +45,8 @@ public class SecurityController {
     public Map<String, Object> mode() {
         return Map.of(
                 "mode", securityModeProperties.getSecurityMode().name(),
-                "standaloneUsername", securityModeProperties.getStandaloneUsername());
+                "standaloneUsername", securityModeProperties.getStandaloneUsername(),
+                "activeDirectoryEnabled", adEnabled);
     }
 
     /**

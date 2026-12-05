@@ -95,11 +95,11 @@ public class SecurityConfiguration {
      * @throws Exception ha a művelet a deklarált technikai vagy üzleti feltétel miatt nem hajtható végre
      */
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, DaoAuthenticationProvider localAuthenticationProvider, SetupStateService setupStateService) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, DaoAuthenticationProvider localAuthenticationProvider, ActiveDirectoryLoginProvider adAuthenticationProvider, SetupStateService setupStateService) throws Exception {
         if (securityModeProperties.getSecurityMode() == SecurityMode.STANDALONE) {
-            configureStandalone(http, localAuthenticationProvider, setupStateService);
+            configureStandalone(http, localAuthenticationProvider, adAuthenticationProvider, setupStateService);
         } else {
-            configureMultiUser(http, localAuthenticationProvider, setupStateService);
+            configureMultiUser(http, localAuthenticationProvider, adAuthenticationProvider, setupStateService);
         }
         return http.build();
     }
@@ -113,8 +113,9 @@ public class SecurityConfiguration {
      * @param setupStateService a feldolgozandó elemek kollekciója
      * @throws Exception ha a művelet a deklarált technikai vagy üzleti feltétel miatt nem hajtható végre
      */
-    private void configureStandalone(HttpSecurity http, DaoAuthenticationProvider localAuthenticationProvider, SetupStateService setupStateService) throws Exception {
+    private void configureStandalone(HttpSecurity http, DaoAuthenticationProvider localAuthenticationProvider, ActiveDirectoryLoginProvider adAuthenticationProvider, SetupStateService setupStateService) throws Exception {
         http.authenticationProvider(localAuthenticationProvider);
+        http.authenticationProvider(adAuthenticationProvider);
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .headers(headers -> headers
@@ -147,6 +148,7 @@ public class SecurityConfiguration {
                 .formLogin(form -> form
                         .loginPage("/login.html")
                         .loginProcessingUrl("/login")
+                        .authenticationDetailsSource(SelectedLoginDetails::new)
                         .usernameParameter("username")
                         .passwordParameter("password")
                         .successHandler(auditingAuthenticationHandlers)
@@ -175,8 +177,9 @@ public class SecurityConfiguration {
      * @param setupStateService a feldolgozandó elemek kollekciója
      * @throws Exception ha a művelet a deklarált technikai vagy üzleti feltétel miatt nem hajtható végre
      */
-    private void configureMultiUser(HttpSecurity http, DaoAuthenticationProvider localAuthenticationProvider, SetupStateService setupStateService) throws Exception {
+    private void configureMultiUser(HttpSecurity http, DaoAuthenticationProvider localAuthenticationProvider, ActiveDirectoryLoginProvider adAuthenticationProvider, SetupStateService setupStateService) throws Exception {
         http.authenticationProvider(localAuthenticationProvider);
+        http.authenticationProvider(adAuthenticationProvider);
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .headers(headers -> headers
@@ -226,6 +229,7 @@ public class SecurityConfiguration {
                 .formLogin(form -> form
                         .loginPage("/login.html")
                         .loginProcessingUrl("/login")
+                        .authenticationDetailsSource(SelectedLoginDetails::new)
                         .usernameParameter("username")
                         .passwordParameter("password")
                         .successHandler(auditingAuthenticationHandlers)

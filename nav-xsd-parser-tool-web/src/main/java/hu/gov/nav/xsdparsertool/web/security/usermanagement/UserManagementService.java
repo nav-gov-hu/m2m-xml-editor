@@ -102,6 +102,7 @@ public class UserManagementService {
         validateInitialAdminPassword(password);
         AppUserEntity user = new AppUserEntity();
         user.setUsername(username);
+        user.setAuthenticationProvider("LOCAL");
         user.setPasswordHash(passwordEncoder.encode(password));
         user.setCreatedAt(LocalDateTime.now());
         user.setCreatedBy("setup");
@@ -131,11 +132,20 @@ public class UserManagementService {
     public UserDto create(UserSaveRequest request) {
         String username = required(request.username(), "A felhasználónév megadása kötelező.");
         if (users.existsByUsernameIgnoreCase(username)) throw new IllegalArgumentException("A felhasználónév már létezik.");
-        String password = required(request.password(), "Helyi felhasználónál a jelszó megadása kötelező.");
-        passwordPolicyService.validateNewPassword(userPlaceholder(username), password);
+        String provider = validateProvider(request.authenticationProvider());
         AppUserEntity user = new AppUserEntity();
         user.setUsername(username);
-        user.setPasswordHash(passwordEncoder.encode(password));
+        user.setAuthenticationProvider(provider);
+        if ("LOCAL".equals(provider)) {
+            String password = required(request.password(), "Helyi felhasználónál a jelszó megadása kötelező.");
+            passwordPolicyService.validateNewPassword(userPlaceholder(username), password);
+            user.setPasswordHash(passwordEncoder.encode(password));
+        } else {
+            if (request.password() != null && !request.password().isBlank())
+                throw new IllegalArgumentException("AD-felhasználóhoz helyi jelszó nem adható meg.");
+            // Legacy NOT NULL schema: an unguessable non-functional local credential.
+            user.setPasswordHash(passwordEncoder.encode(java.util.UUID.randomUUID().toString()));
+        }
         user.setCreatedAt(LocalDateTime.now());
         user.setCreatedBy(actor());
         apply(user, request, true);
@@ -158,8 +168,13 @@ public class UserManagementService {
                 .ifPresent(found -> { throw new IllegalArgumentException("A felhasználónév már létezik."); });
         if (isCurrentUser(user) && Boolean.FALSE.equals(request.enabled()))
             throw new IllegalArgumentException("A saját felhasználó nem tiltható le.");
+        String provider = validateProvider(request.authenticationProvider());
+        if (!provider.equals(user.getAuthenticationProvider()))
+            throw new IllegalArgumentException("A hitelesítési mód nem módosítható. Új felhasználói fiókot kell létrehozni.");
         user.setUsername(username);
-        if (request.password() != null && !request.password().isBlank()) {
+        if ("ACTIVE_DIRECTORY".equals(provider) && request.password() != null && !request.password().isBlank())
+            throw new IllegalArgumentException("AD-felhasználóhoz helyi jelszó nem adható meg.");
+        if ("LOCAL".equals(provider) && request.password() != null && !request.password().isBlank()) {
             passwordPolicyService.validateNewPassword(user, request.password());
             passwordPolicyService.rememberCurrentPassword(user);
             user.setPasswordHash(passwordEncoder.encode(request.password()));
@@ -198,7 +213,7 @@ public class UserManagementService {
         user.setDisplayName(trimToNull(request.displayName()));
         user.setEmail(trimToNull(request.email()));
         user.setEnabled(request.enabled() == null || request.enabled());
-        user.setPasswordChangeRequired(request.passwordChangeRequired() == null ? creating : request.passwordChangeRequired());
+        user.setPasswordChangeRequired("LOCAL".equals(user.getAuthenticationProvider()) && (request.passwordChangeRequired() == null ? creating : request.passwordChangeRequired()));
         Set<String> requested = request.roles() == null ? Set.of() : request.roles().stream()
                 .filter(v -> v != null && !v.isBlank()).map(v -> v.trim().toUpperCase(Locale.ROOT)).collect(Collectors.toCollection(LinkedHashSet::new));
         if (requested.isEmpty()) throw new IllegalArgumentException("Legalább egy jogosultságot ki kell választani.");
@@ -214,6 +229,13 @@ public class UserManagementService {
      * @param id a célobjektum vagy erőforrás azonosítója
      * @return a feloldott vagy lekért érték
      */
+    private String validateProvider(String raw) {
+        String provider = raw == null || raw.isBlank() ? "LOCAL" : raw.trim();
+        if (!"LOCAL".equals(provider) && !"ACTIVE_DIRECTORY".equals(provider))
+            throw new IllegalArgumentException("Ismeretlen hitelesítési mód.");
+        return provider;
+    }
+
     private AppUserEntity find(Long id) { return RepositoryAccess.findById(users, id).orElseThrow(() -> new IllegalArgumentException("A felhasználó nem található.")); }
     /**
      * A {@code isCurrentUser} művelet ellenőrzi a művelethez tartozó feltételeket és invariánsokat.
@@ -264,6 +286,6 @@ public class UserManagementService {
      */
     private UserDto toDto(AppUserEntity u) {
         List<String> roleCodes=u.getRoles().stream().map(AppRoleEntity::getRoleCode).sorted().toList();
-        return new UserDto(u.getId(),u.getUsername(),u.getDisplayName(),u.getEmail(),u.isEnabled(),u.isPasswordChangeRequired(),u.getFailedLoginAttempts(),u.getLockedUntil(),roleCodes,u.getCreatedAt(),u.getCreatedBy(),u.getUpdatedAt(),u.getUpdatedBy());
+        return new UserDto(u.getId(),u.getUsername(),u.getDisplayName(),u.getEmail(),u.isEnabled(),u.isPasswordChangeRequired(),u.getFailedLoginAttempts(),u.getLockedUntil(),roleCodes,u.getAuthenticationProvider(),u.getCreatedAt(),u.getCreatedBy(),u.getUpdatedAt(),u.getUpdatedBy());
     }
 }

@@ -2,6 +2,7 @@ package hu.gov.nav.xsdparsertool.web.security.config;
 
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -37,6 +38,9 @@ public class CapturingDaoAuthenticationProvider extends DaoAuthenticationProvide
                                                   UsernamePasswordAuthenticationToken authentication)
             throws AuthenticationException {
         credentialHolder.clear();
+        if (!(authentication.getDetails() instanceof SelectedLoginDetails selected) || !selected.isLocal()) {
+            throw new BadCredentialsException("Helytelen hitelesítési mód.");
+        }
         super.additionalAuthenticationChecks(userDetails, authentication);
         credentialHolder.capture(authentication.getCredentials());
     }

@@ -209,7 +209,7 @@ public class SetupService {
         }
 
         if(users.list().isEmpty())
-            users.createInitialAdmin(new UserSaveRequest(effectiveAdminUsername, effectiveAdminDisplayName, effectiveAdminEmail, true, false, effectiveAdminPassword, java.util.Set.of("ADMIN")));
+            users.createInitialAdmin(new UserSaveRequest(effectiveAdminUsername, effectiveAdminDisplayName, effectiveAdminEmail, true, false, effectiveAdminPassword, java.util.Set.of("ADMIN"), "LOCAL"));
         Path configuredBootstrap = existingConfiguredBootstrapFile(dataDir);
         Path file;
         if (configuredBootstrap != null) {
